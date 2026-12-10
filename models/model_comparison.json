@@ -1,0 +1,69 @@
+{
+  "data_dir": "/Users/kodamasimham/Documents/AgriSenseCloud/AgriSense_Cloud_Merged/merged/data",
+  "n_rows": 1500,
+  "folds": 5,
+  "xgboost_available": true,
+  "created": "2026-12-09T21:57:49",
+  "results": [
+    {
+      "model": "Random Forest",
+      "features": "Ground only",
+      "MAE": 202.63856072584178,
+      "MAE_std": 10.916870447817734,
+      "RMSE": 254.40939067379844,
+      "RMSE_std": 14.245239432341455,
+      "R2": 0.7053683297693016,
+      "R2_std": 0.03630301336111833
+    },
+    {
+      "model": "XGBoost",
+      "features": "Ground only",
+      "MAE": 197.22781307025085,
+      "MAE_std": 12.977351649342525,
+      "RMSE": 248.6621843868689,
+      "RMSE_std": 13.626158100025686,
+      "R2": 0.7184583953389819,
+      "R2_std": 0.034810006041932566
+    },
+    {
+      "model": "ANN (MLP)",
+      "features": "Ground only",
+      "MAE": 191.9832745546334,
+      "MAE_std": 9.678475106083653,
+      "RMSE": 241.16788517917712,
+      "RMSE_std": 11.675047153456596,
+      "R2": 0.7355168235369652,
+      "R2_std": 0.02840912876274336
+    },
+    {
+      "model": "Random Forest",
+      "features": "Ground + NDVI",
+      "MAE": 199.06405104042162,
+      "MAE_std": 7.994411568698082,
+      "RMSE": 246.48645044876443,
+      "RMSE_std": 9.516425582006372,
+      "R2": 0.723429655181301,
+      "R2_std": 0.030339647211461786
+    },
+    {
+      "model": "XGBoost",
+      "features": "Ground + NDVI",
+      "MAE": 197.69475951210512,
+      "MAE_std": 10.250456761169756,
+      "RMSE": 245.35407239454244,
+      "RMSE_std": 12.117103578953326,
+      "R2": 0.7255828284724627,
+      "R2_std": 0.03437561745563074
+    },
+    {
+      "model": "ANN (MLP)",
+      "features": "Ground + NDVI",
+      "MAE": 192.00439220103345,
+      "MAE_std": 7.239520372335814,
+      "RMSE": 239.74528375576057,
+      "RMSE_std": 8.419944009435023,
+      "R2": 0.7381976807528261,
+      "R2_std": 0.02908785086312902
+    }
+  ]
+}

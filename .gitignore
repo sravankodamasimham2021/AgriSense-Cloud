@@ -1,0 +1,29 @@
+venv/
+.env
+*.key
+__pycache__/
+models/*.keras
+
+# Virtual environments
+venv/
+.venv/
+.venv311/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+.streamlit/secrets.toml
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# System files
+.DS_Store
+
+# Logs
+*.log

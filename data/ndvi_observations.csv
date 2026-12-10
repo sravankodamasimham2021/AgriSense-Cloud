@@ -1,0 +1,40 @@
+field_id,date,ndvi,status
+1,2026-10-18,0.572,ok
+Akhila,2026-11-12,0.655,ok
+Ex Chennai urban,2026-10-19,0.208,ok
+Ex Chennai urban,2026-10-22,0.208,ok
+Ex Chennai urban,2026-11-07,0.192,ok
+Ex Chennai urban,2026-11-11,0.149,ok
+Ex Chennai urban,2026-11-12,0.149,ok
+Ex Nilgiris hills,2026-10-19,0.762,ok
+Ex Nilgiris hills,2026-10-22,0.762,ok
+Ex Nilgiris hills,2026-11-07,0.867,ok
+Ex Nilgiris hills,2026-11-11,0.867,ok
+Ex Nilgiris hills,2026-11-12,0.867,ok
+Ex Pulicat lake,2026-10-19,-0.081,ok
+Ex Pulicat lake,2026-10-22,-0.081,ok
+Ex Pulicat lake,2026-11-07,-0.112,ok
+Ex Pulicat lake,2026-11-11,-0.125,ok
+Ex Pulicat lake,2026-11-12,-0.125,ok
+Ex Thanjavur delta,2026-10-19,0.244,ok
+Ex Thanjavur delta,2026-10-22,0.244,ok
+Ex Thanjavur delta,2026-11-07,,no cloud-free scene
+Ex Thanjavur delta,2026-11-11,,no cloud-free scene
+Ex Thanjavur delta,2026-11-12,,no cloud-free scene
+Field 1,2026-10-19,0.325,ok
+Field 1,2026-10-22,0.325,ok
+Field 1,2026-11-07,,no cloud-free scene
+Field 1,2026-11-11,,no cloud-free scene
+Field 1,2026-11-12,,no cloud-free scene
+Field 2,2026-10-19,0.612,ok
+Field 2,2026-10-22,0.612,ok
+Field 2,2026-11-07,0.419,ok
+Field 2,2026-11-11,0.24,ok
+Field 2,2026-11-12,0.24,ok
+Field 3,2026-10-19,0.564,ok
+Field 3,2026-10-22,0.564,ok
+Field 3,2026-11-07,0.569,ok
+Field 3,2026-11-11,0.583,ok
+Field 3,2026-11-12,0.583,ok
+Koushik,2026-11-11,0.564,ok
+Koushik,2026-11-12,0.513,ok
