@@ -4,7 +4,17 @@ import os, datetime
 
 def mean_ndvi(lat, lon, days=30, buffer_m=500):
     import ee
-    ee.Initialize(project=os.environ["GEE_PROJECT"])
+    project = os.environ["GEE_PROJECT"]
+    key = os.getenv("GEE_SERVICE_ACCOUNT_JSON")
+    if key:
+        import json
+        info = json.loads(key)
+        credentials = ee.ServiceAccountCredentials(
+            info["client_email"], key_data=key
+        )
+        ee.Initialize(credentials=credentials, project=project)
+    else:
+        ee.Initialize(project=project)
     end = datetime.date.today(); start = end - datetime.timedelta(days=days)
     pt = ee.Geometry.Point([lon, lat]).buffer(buffer_m)
     col = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(pt)
