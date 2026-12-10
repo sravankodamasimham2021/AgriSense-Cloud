@@ -1,3 +1,5 @@
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-red?style=for-the-badge&logo=streamlit)](https://agrisense-cloud.streamlit.app/)
+
 # AgriSense Cloud - run it on your own computer
 
 A web app and REST API that predict crop yield (soil + weather + satellite NDVI), recommend a
