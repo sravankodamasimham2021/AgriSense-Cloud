@@ -1,105 +1,96 @@
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-red?style=for-the-badge&logo=streamlit)](https://agrisense-cloud.streamlit.app/)
 
-# AgriSense Cloud - run it on your own computer
+# 🌾 AgriSense Cloud
 
-A web app and REST API that predict crop yield (soil + weather + satellite NDVI), recommend a
-crop, detect leaf disease from a photo, and classify land cover from a satellite patch.
-Everything runs locally; no data leaves your machine.
+### Intelligent Agricultural Analytics Platform
 
-## 1. Install (once)
+AgriSense Cloud is a machine learning-based agricultural analytics platform designed to support data-driven farming decisions through crop yield prediction, disease detection and satellite-based vegetation monitoring.
 
-You need **Python 3.10, 3.11 or 3.12** (TensorFlow does not support newer versions yet).
+## 🚀 Key Features
 
-```bash
-cd agrisense_local
+- Crop yield prediction using machine learning
+- Crop leaf disease detection using deep learning
+- Satellite-based vegetation analysis
+- Simulated IoT sensor data processing
+- Agricultural data visualization
+- Interactive Streamlit dashboard
 
-# create an isolated environment
-python -m venv venv
-#   Windows:      venv\Scripts\activate
-#   macOS/Linux:  source venv/bin/activate
+## 🏗️ System Architecture
 
-pip install -r requirements.txt
+```mermaid
+flowchart TD
+    A[Soil, Weather, IoT and Satellite Data] --> B[Data Preprocessing]
+    B --> C[Machine Learning Models]
+    B --> D[Vegetation Indices]
+    E[Crop Leaf Images] --> F[Image Preprocessing]
+    F --> G[MobileNetV2]
+    C --> H[Streamlit Dashboard]
+    D --> H
+    G --> H
+    H --> I[Agricultural Insights]
 ```
 
-## 2. Train the models (once, about 1-2 minutes)
+## 🧠 Machine Learning Models
 
-```bash
-python train_and_save.py
-```
-
-This creates `data/` (synthetic datasets) and `models/` (trained models), and prints the accuracy of each model.
-
-## 3. Run it
-
-**Web app** (forms, CSV upload, image upload):
-
-```bash
-streamlit run app.py
-```
-
-It opens at http://localhost:8501
-
-**REST API** (the endpoints from the project report):
-
-```bash
-uvicorn api:app --reload
-```
-
-Interactive docs at http://127.0.0.1:8000/docs. Example calls:
-
-```bash
-curl -X POST http://127.0.0.1:8000/predict-yield -H "Content-Type: application/json" \
-  -d '{"nitrogen":80,"phosphorus":45,"potassium":45,"rainfall":900,"temperature":26,"humidity":65,"ph":6.5,"ndvi_mean":0.5,"ndvi_peak":0.7,"ndvi_slope":0}'
-
-curl -X POST http://127.0.0.1:8000/recommend-crop -H "Content-Type: application/json" \
-  -d '{"N":60,"P":45,"K":45,"temperature":26,"humidity":65,"ph":6.5,"rainfall":1200}'
-
-curl -X POST http://127.0.0.1:8000/detect-disease -F "file=@leaf.jpg"
-curl -X POST http://127.0.0.1:8000/field-landcover -F "file=@patch.png"
-```
-
-## Important: synthetic data vs real data
-
-The datasets created by `train_and_save.py` are **synthetic** (they mimic the structure of the real
-ones). Accuracy numbers on them are not real-world numbers, and the image models only understand the
-synthetic samples - **a real leaf photo gives a meaningless answer until you retrain on real images.**
-
-### Use your real tabular data
-Put these files in `data/` (they are never overwritten once present), then run `python train_and_save.py`:
-
-| File | Columns |
+| Model | Purpose |
 |---|---|
-| `soil_weather_yield.csv` | `field_id, nitrogen, phosphorus, potassium, rainfall, temperature, humidity, ph, yield_kg_ha` |
-| `ndvi_timeseries.csv` | `field_id, day, ndvi` (one row per field per date; `field_id` must match the file above) |
-| `crop_recommendation.csv` | `N, P, K, temperature, humidity, ph, rainfall, label` |
+| Random Forest | Crop yield prediction |
+| XGBoost | Predictive analytics |
+| ANN | Agricultural data prediction |
+| MobileNetV2 | Crop disease detection |
 
-### Use real images (PlantVillage, EuroSAT, your own photos)
-Download the dataset from Kaggle and point the script at the folder that has one sub-folder per class:
+## 🛰️ Vegetation Indices
 
-```bash
-python train_real_images.py --data path/to/PlantVillage --name leaf      --epochs 8
-python train_real_images.py --data path/to/EuroSAT      --name landcover --epochs 8
-```
+- NDVI — Vegetation health
+- EVI — Enhanced vegetation monitoring
+- NDWI — Water content analysis
+- SAVI — Soil-adjusted vegetation analysis
+- NDRE — Chlorophyll monitoring
 
-This uses MobileNetV2 transfer learning (it downloads the ImageNet weights on first run, so it needs
-internet). The app and API pick up the new model automatically. Add `--weights none` to train from
-scratch offline, or `--size 224` for higher resolution.
+## 🛠️ Technology Stack
 
-## Files
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 
-| File | Purpose |
-|---|---|
-| `train_and_save.py` | trains and saves every model (`--force-synthetic` regenerates the demo data) |
-| `train_real_images.py` | trains the image models on real photos |
-| `app.py` | Streamlit web app |
-| `api.py` | FastAPI REST service |
-| `common.py` | shared model-loading and prediction code |
-| `generate_data.py`, `generate_images.py` | synthetic data generators |
-| `preprocessing.py`, `ndvi.py` | imputation / outlier clipping / scaling, and NDVI computation |
+## 📊 Model Evaluation
 
-## Troubleshooting
+Regression metrics:
+- MAE
+- RMSE
+- R² Score
 
-- **`No module named tensorflow`** - you are on an unsupported Python version; use 3.10-3.12.
-- **`Models not found`** - run `python train_and_save.py` first.
-- **Port already in use** - `streamlit run app.py --server.port 8502` or `uvicorn api:app --port 8001`.
-- **Apple Silicon Mac** - `pip install tensorflow` works from TensorFlow 2.16 onward; no extra packages needed.
+Classification metrics:
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+
+## 🎯 Applications
+
+- Precision agriculture
+- Crop health monitoring
+- Disease detection
+- Agricultural productivity analysis
+- Farm decision support
+
+## 🔮 Future Enhancements
+
+- Real-time physical IoT sensor integration
+- Scalable cloud infrastructure
+- Mobile application support
+- Multilingual farmer assistance
+
+## 👥 Project Information
+
+Academic Team Project
+
+B.Tech Computer Science and Engineering
+
+Bharath Institute of Higher Education and Research, Chennai
+
+---
+
+Developed to support intelligent, sustainable and data-driven agriculture.
